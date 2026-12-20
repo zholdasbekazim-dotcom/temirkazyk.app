@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Темірқазық — күнтізбелі жоспарлағыш</title>
+<meta name="claude:search" content="Темірқазық — қазақ тіліндегі жеке жоспарлағыш: интерактивті күнтізбе, күн сайынғы тапсырмалар тізімі, орындалу пайызы, түнгі режим және айлық статистика. Күнделікті жоспарлағыш немесе to-do күнтізбесіне ұқсайды.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%2314275a%22/><path d=%22M32 7L35.5 28.5 57 32 35.5 35.5 32 57 28.5 35.5 7 32 28.5 28.5Z%22 fill=%22%23e3b94a%22/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f7;--card:#fff;--ink:#0f1e3d;--mute:#5d6a85;--line:#d3d9e8;--accent:#14275a;--accent2:#e6ebf6;--gold:#c9a227;--onacc:#f0cf6e;--hi:#c9483a;--mid:#d8962b;--lo:#4a86b5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1530;--card:#12204a;--ink:#f1ead6;--mute:#9aa6c4;--line:#24356a;--accent:#e3b94a;--accent2:#1b2d5e;--gold:#e3b94a;--onacc:#0b1530}}
+:root[data-theme="dark"]{--bg:#0b1530;--card:#12204a;--ink:#f1ead6;--mute:#9aa6c4;--line:#24356a;--accent:#e3b94a;--accent2:#1b2d5e;--gold:#e3b94a;--onacc:#0b1530}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.brand{background:#0f1e3d;color:#f1ead6;border-bottom:3px solid #e3b94a}
+.brand .in{max-width:960px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:52px;height:52px;flex:none}
+h1{font:700 1.6rem/1.1 "Noto Serif",Georgia,serif;margin:0;letter-spacing:.02em;color:#f0cf6e}
+.logo small{display:block;color:#b9c3dc;font-size:.82rem;margin-top:4px}
+.brand .icon{background:transparent;border-color:#3a4c80;color:#f1ead6}
+button{font:inherit;color:inherit;cursor:pointer}
+.icon{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+.top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+.top .row{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.nav b{font-size:1.1rem}
+.nav button{background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .h{font-size:.8rem;color:var(--mute);padding:4px 0}
+.day{position:relative;aspect-ratio:1;border:1px solid transparent;background:none;border-radius:10px;padding:0}
+.day:hover{background:var(--accent2)}
+.day.today{border-color:var(--accent);font-weight:800}
+.day.sel{background:var(--accent);color:var(--onacc)}
+.day.has::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold)}
+.day.sel.has::after{background:var(--onacc)}
+.day:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+form.add{display:grid;grid-template-columns:1fr auto;gap:6px;margin-bottom:10px}
+form.add input[type=text]{grid-column:1/-1}
+input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.add .go{background:var(--accent);color:var(--onacc);border:0;border-radius:8px;padding:8px 14px;font-weight:700;grid-column:1/-1}
+.opts{display:flex;gap:6px;grid-column:1/-1}
+.opts>*{flex:1;min-width:0}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:9px 6px 9px 10px;border-bottom:1px solid var(--line);border-left:4px solid var(--lo)}
+li.p3{border-left-color:var(--hi)}li.p2{border-left-color:var(--mid)}
+li input{width:20px;height:20px;accent-color:var(--accent)}
+li .t{flex:1;word-break:break-word}
+li.done .t{text-decoration:line-through;color:var(--mute)}
+li small{color:var(--mute)}
+li .x{background:none;border:0;color:var(--mute);font-size:1.2rem}
+.empty{color:var(--mute);padding:12px 0}
+.stats{margin-top:16px}
+.stats .nums{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 10px}
+.stats .nums div b{display:block;font-size:1.4rem}
+.spark{display:flex;align-items:flex-end;gap:3px;height:60px}
+.spark i{flex:1;background:var(--accent2);border-radius:3px 3px 0 0;min-height:3px}
+.spark i.on{background:var(--gold)}
+</style>
+</head>
+<body>
+<header class="brand"><div class="in"><div class="logo"><svg viewBox="0 0 64 64" role="img" aria-label="Темірқазық логотипі"><circle cx="32" cy="32" r="30" fill="#14275a" stroke="#e3b94a" stroke-width="2"/><path d="M32 15L34 30 49 32 34 34 32 49 30 34 15 32 30 30Z" transform="rotate(45 32 32)" fill="#f0cf6e" opacity=".55"/><path d="M32 7L35.5 28.5 57 32 35.5 35.5 32 57 28.5 35.5 7 32 28.5 28.5Z" fill="#e3b94a"/><circle cx="14" cy="17" r="1.3" fill="#f0cf6e"/><circle cx="50" cy="13" r="1.3" fill="#f0cf6e"/><circle cx="51" cy="50" r="1.3" fill="#f0cf6e"/></svg><div><h1>Темірқазық</h1><small>Жоспарың — жолыңды көрсететін жұлдыз</small></div></div><button class="icon" id="theme" aria-label="Түнгі режимді ауыстыру">🌙 Түнгі режим</button></div></header>
+<div class="wrap">
+<section class="top"><div class="row"><span id="dlabel"></span><span id="pct">0%</span></div><div class="bar"><i id="fill"></i></div></section>
+<div class="grid">
+<section class="panel"><div class="nav"><button id="prev" aria-label="Алдыңғы ай">‹</button><b id="mlabel"></b><button id="next" aria-label="Келесі ай">›</button></div><div class="cal" id="cal"></div></section>
+<section class="panel">
+<form class="add" id="f"><input type="text" id="txt" placeholder="Жаңа тапсырма" required maxlength="120">
+<div class="opts"><input type="time" id="time" aria-label="Уақыты"><select id="pri" aria-label="Маңыздылығы"><option value="1">Төмен</option><option value="2" selected>Орташа</option><option value="3">Жоғары</option></select></div>
+<button class="go" type="submit">Тапсырма қосу</button></form>
+<ul id="list"></ul></section>
+</div>
+<section class="panel stats"><b id="slabel"></b>
+<div class="nums"><div><b id="sTotal">0</b>тапсырма</div><div><b id="sDone">0</b>орындалды</div><div><b id="sPct">0%</b>айлық нәтиже</div><div><b id="sDays">0</b>белсенді күн</div></div>
+<div class="spark" id="spark" aria-hidden="true"></div></section>
+</div>
+<script>
+const MONTHS=["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"];
+const DOW=["Дс","Сс","Ср","Бс","Жм","Сб","Жс"];
+let data={};try{data=JSON.parse(localStorage.getItem("planner")||"{}")}catch(e){data={}}
+const save=()=>{try{localStorage.setItem("planner",JSON.stringify(data))}catch(e){}};
+try{const t=localStorage.getItem("plannerTheme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const now=new Date();let sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());let view=new Date(sel.getFullYear(),sel.getMonth(),1);
+const $=id=>document.getElementById(id);
+function drawCal(){
+ $("mlabel").textContent=MONTHS[view.getMonth()]+" "+view.getFullYear();
+ let h=DOW.map(d=>`<div class="h">${d}</div>`).join("");
+ const first=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7;
+ const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+ for(let i=0;i<first;i++)h+="<div></div>";
+ for(let d=1;d<=n;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),k=key(dt);
+  const c=["day"];if(k===key(now))c.push("today");if(k===key(sel))c.push("sel");if((data[k]||[]).length)c.push("has");
+  h+=`<button class="${c.join(" ")}" data-k="${k}" data-d="${d}">${d}</button>`}
+ $("cal").innerHTML=h;
+}
+function drawList(){
+ const k=key(sel),arr=data[k]||[];
+ $("dlabel").textContent=sel.getDate()+" "+MONTHS[sel.getMonth()]+" — күн жоспары";
+ const sorted=arr.map((t,i)=>({...t,i})).sort((a,b)=>(a.time||"99").localeCompare(b.time||"99")||b.p-a.p);
+ $("list").innerHTML=sorted.length?sorted.map(t=>`<li class="p${t.p}${t.done?" done":""}"><input type="checkbox" data-i="${t.i}" ${t.done?"checked":""} aria-label="Орындалды"><span class="t">${t.time?`<small>${t.time}</small> `:""}${esc(t.text)}</span><button class="x" data-del="${t.i}" aria-label="Өшіру">✕</button></li>`).join(""):`<li class="empty" style="border:0">Бұл күнге жоспар жоқ. Жоғарыдан тапсырма қосыңыз.</li>`;
+ const p=arr.length?Math.round(arr.filter(t=>t.done).length/arr.length*100):0;
+ $("pct").textContent=p+"%";$("fill").style.width=p+"%";
+}
+function drawStats(){
+ const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate();
+ let tot=0,dn=0,days=0,bars="";
+ for(let d=1;d<=n;d++){const a=data[key(new Date(y,m,d))]||[];tot+=a.length;const c=a.filter(t=>t.done).length;dn+=c;if(a.length)days++;
+  const p=a.length?c/a.length*100:0;bars+=`<i class="${a.length?"on":""}" style="height:${Math.max(p,5)}%"></i>`}
+ $("slabel").textContent=MONTHS[m]+" айының статистикасы";
+ $("sTotal").textContent=tot;$("sDone").textContent=dn;$("sDays").textContent=days;
+ $("sPct").textContent=(tot?Math.round(dn/tot*100):0)+"%";$("spark").innerHTML=bars;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function all(){drawCal();drawList();drawStats()}
+$("cal").onclick=e=>{const b=e.target.closest(".day");if(!b)return;sel=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);all()};
+$("prev").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);all()};
+$("next").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);all()};
+$("f").onsubmit=e=>{e.preventDefault();const k=key(sel);(data[k]=data[k]||[]).push({text:$("txt").value.trim(),time:$("time").value,p:+$("pri").value,done:false});save();$("txt").value="";$("time").value="";all()};
+$("list").onclick=e=>{const k=key(sel);
+ if(e.target.dataset.del!==undefined){data[k].splice(+e.target.dataset.del,1);if(!data[k].length)delete data[k];save();all()}
+ else if(e.target.dataset.i!==undefined){data[k][+e.target.dataset.i].done=e.target.checked;save();all()}};
+$("theme").onclick=()=>{const r=document.documentElement,dark=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0b1530";const t=dark?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("plannerTheme",t)}catch(e){}};
+all();
+</script>
+</body>
+</html>
